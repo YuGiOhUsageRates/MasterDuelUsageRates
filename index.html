@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Master Duel Card Use Rates</title>
+<meta name="claude:search" content="A searchable table of Yu-Gi-Oh! Master Duel card use rate percentages from official in-game Card Statistics (highest rank), via Master Duel Meta. Type a card name to filter, pick a usage tier, and sort by use rate, change or name. Similar to a Master Duel Meta Top Cards usage list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--text:#14182b;--muted:#5d6480;--line:#dfe2ee;--accent:#5b3fd1;--bar:#7c5cff;--up:#12804a;--down:#c0392b;--new:#b4540a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1222;--surface:#171c33;--text:#e8eaf6;--muted:#9aa2c4;--line:#283052;--accent:#a18bff;--bar:#8f73ff;--up:#4cd08a;--down:#ff7b6b;--new:#ffb04d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1222;--surface:#171c33;--text:#e8eaf6;--muted:#9aa2c4;--line:#283052;--accent:#a18bff;--bar:#8f73ff;--up:#4cd08a;--down:#ff7b6b;--new:#ffb04d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input[type=search],select{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input[type=search]{flex:1 1 240px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:inherit;font-size:.85rem;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{color:var(--muted);font-size:.85rem;margin:0 0 8px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:2.2rem 1fr auto;gap:4px 12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.rank{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.85rem;text-align:right}
+.name{font-weight:600;overflow-wrap:anywhere}
+.rate{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.meta{grid-column:2/4;display:flex;align-items:center;gap:10px}
+.track{flex:1;height:8px;background:var(--bg);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:99px}
+.delta{font-size:.8rem;font-variant-numeric:tabular-nums;min-width:7.5rem;text-align:right;color:var(--muted)}
+.up{color:var(--up)}.down{color:var(--down)}.new{color:var(--new);font-weight:700}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{margin-top:18px;color:var(--muted);font-size:.82rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Master Duel Card Use Rates</h1>
+<p class="sub">Official in-game Card Statistics (highest rank) · data as of Nov 5, 2026, compared with Oct 6, 2026</p>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search a card, e.g. Ash, Elfnote, Impermanence…" aria-label="Search cards" autocomplete="off">
+  <select id="sort" aria-label="Sort by">
+    <option value="usage">Sort: use rate</option>
+    <option value="change">Sort: biggest rise</option>
+    <option value="name">Sort: name A–Z</option>
+  </select>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Usage tier"></div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+
+<footer>
+  Konami only publishes in-game usage for the most-played cards, so this list covers every card that cleared the 25% tier in the latest report; anything lower isn’t officially tracked. Source: <a href="https://www.masterduelmeta.com/articles/news/november-05-2026/card-usage-update/" target="_blank" rel="noopener">Master Duel Meta usage report</a> (stats credit: BritishPiper). Fan-made page, not affiliated with Konami.
+</footer>
+</main>
+
+<script>
+// [name, usage %, previous usage % | 'n' = new to list | 'u' = no prior value shown]
+var DATA=[
+['Maxx "C"',98.3,97.2],['Ash Blossom & Joyous Spring',94.8,90.9],
+['Mulcharmy Fuwalos',71.7,64.6],['Droll & Lock Bird',65.6,80.3],['Ghost Ogre & Snow Rabbit',60.1,15.6],
+['Effect Veiler',47.6,33.2],['Baronne de Fleur',45,23.7],['Infinite Impermanence',44.5,41.3],['Fydraulis Harmonia',41.6,32.8],['Golden Cloud Beast - Malong',41.5,33.2],['Crossout Designator',41.1,44.4],
+['Elfnote Power Patron',35.4,13.1],['Elfnote Lucina',35.4,'n'],['Elfnote Regina',35.4,'n'],['Elfnotes: Rhapsodia of Madness',35.1,'n'],['Elfnote Fortuna',35.1,'n'],['Elfnote Tinia',35.1,'n'],['Elfnotes: Welcome Home',35,'n'],['S:P Little Knight',35,36.5],['Elfnote Seraphim Strelitzia',34.9,'u'],['Elfnote June Pride',34.8,'n'],['Crystal Wing Synchro Dragon',32.5,'u'],['Mulcharmy Purulia',30.2,21.7],
+['Enigmaster Packbit',27.6,19.7],['Accel Synchro Stardust Dragon',27.2,'u'],['Medius the Pure',25.5,'n'],['Vidolium the Unstable Power Patron of Unity',25.1,'n'],['Prohibited Power Patron Portal - Terminus',25,'n']
+].map(function(d,i){return {name:d[0],usage:d[1],prev:d[2],i:i}});
+
+var TIERS=[['All',0],['80%+',80],['50%+',50],['40%+',40],['30%+',30],['25%+',25]];
+var tier=0, q=document.getElementById('q'), sort=document.getElementById('sort'),
+    list=document.getElementById('list'), count=document.getElementById('count'), chips=document.getElementById('chips');
+
+function tierOf(u){return u>=80?80:u>=50?50:u>=40?40:u>=30?30:25}
+function change(d){return typeof d.prev==='number'?d.usage-d.prev:(d.prev==='n'?Infinity:-Infinity)}
+
+TIERS.forEach(function(t){
+  var b=document.createElement('button');
+  b.className='chip';b.textContent=t[0];b.setAttribute('aria-pressed',t[1]===0?'true':'false');
+  b.onclick=function(){tier=t[1];[].forEach.call(chips.children,function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});render()};
+  chips.appendChild(b);
+});
+
+function render(){
+  var term=q.value.trim().toLowerCase();
+  var rows=DATA.filter(function(d){
+    if(tier&&tierOf(d.usage)!==tier)return false;
+    return !term||d.name.toLowerCase().indexOf(term)!==-1;
+  });
+  var s=sort.value;
+  rows.sort(function(a,b){
+    if(s==='name')return a.name.localeCompare(b.name);
+    if(s==='change'){var ca=change(a),cb=change(b);if(ca!==cb)return cb-ca}
+    return b.usage-a.usage||a.i-b.i;
+  });
+  list.textContent='';
+  count.textContent=rows.length+' of '+DATA.length+' cards';
+  if(!rows.length){var e=document.createElement('div');e.className='empty';e.textContent='No tracked card matches that search.';list.appendChild(e);return}
+  rows.forEach(function(d){
+    var r=document.createElement('div');r.className='row';
+    var rk=document.createElement('div');rk.className='rank';rk.textContent=(DATA.slice().sort(function(a,b){return b.usage-a.usage||a.i-b.i}).indexOf(d)+1);
+    var nm=document.createElement('div');nm.className='name';nm.textContent=d.name;
+    var rt=document.createElement('div');rt.className='rate';rt.textContent=d.usage.toFixed(1)+'%';
+    var m=document.createElement('div');m.className='meta';
+    var tr=document.createElement('div');tr.className='track';
+    var f=document.createElement('div');f.className='fill';f.style.width=d.usage+'%';tr.appendChild(f);
+    var dl=document.createElement('div');dl.className='delta';
+    if(typeof d.prev==='number'){var x=d.usage-d.prev;dl.className+=x>0?' up':x<0?' down':'';dl.textContent=(x>0?'▲ +':x<0?'▼ ':'● ')+x.toFixed(1)+' (was '+d.prev+'%)'}
+    else if(d.prev==='n'){dl.className+=' new';dl.textContent='NEW to list'}
+    else dl.textContent='no prior value';
+    m.appendChild(tr);m.appendChild(dl);
+    r.appendChild(rk);r.appendChild(nm);r.appendChild(rt);r.appendChild(m);
+    list.appendChild(r);
+  });
+}
+q.addEventListener('input',render);sort.addEventListener('change',render);render();
+</script>
+</body>
+</html>
